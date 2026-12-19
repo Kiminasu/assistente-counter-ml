@@ -108,6 +108,7 @@ const apiRoleMap: Record<string, Role> = {
     'fighter': 'Soldado',
     'assassin': 'Assassino',
     'mage': 'Mago',
+    'marksman': 'Atirador',
     'Marksman': 'Atirador',
     'support': 'Suporte'
 };
@@ -155,11 +156,11 @@ async function fetchWithCache<T>(cacheKey: string, fetchFunction: () => Promise<
 }
 
 export async function fetchHeroes(): Promise<Record<string, Hero>> {
-    const cacheKey = 'hero_list_cache';
+    const cacheKey = 'hero_list_cache_v2';
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchUrl = '/api/mlbb/hero-list/';
+        const fetchUrl = '/api/mlbb/heroes?size=200';
         
         try {
             const response = await fetch(fetchUrl);
@@ -208,11 +209,11 @@ export async function fetchHeroes(): Promise<Record<string, Hero>> {
 }
 
 export async function fetchHeroPositionsData(): Promise<Record<number, { roles: Role[], lanes: Lane[] }>> {
-    const cacheKey = 'hero_positions_data_cache';
+    const cacheKey = 'hero_positions_data_cache_v2';
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchUrl = '/api/mlbb/hero-position/?size=200';
+        const fetchUrl = '/api/mlbb/heroes/positions?size=200';
 
         try {
             const response = await fetch(fetchUrl);
@@ -264,7 +265,7 @@ export async function fetchHeroCounterStats(heroApiId: number): Promise<HeroCoun
     const ttl = 6 * 60 * 60 * 1000; // 6 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchUrl = `/api/mlbb/hero-counter/${heroApiId}/`;
+        const fetchUrl = `/api/mlbb/heroes/${heroApiId}/counters`;
 
         try {
             const response = await fetch(fetchUrl);
@@ -299,7 +300,7 @@ export async function fetchSkillCombos(heroApiId: number): Promise<SkillCombo[]>
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchUrl = `/api/mlbb/hero-skill-combo/${heroApiId}/`;
+        const fetchUrl = `/api/mlbb/heroes/${heroApiId}/skill-combos`;
 
         try {
             const response = await fetch(fetchUrl);
@@ -340,7 +341,7 @@ export async function fetchHeroDetails(heroApiId: number): Promise<HeroDetails> 
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchDetailUrl = `/api/mlbb/hero-detail/${heroApiId}/`;
+        const fetchDetailUrl = `/api/mlbb/heroes/${heroApiId}`;
 
         try {
             const [detailsResponse, combos] = await Promise.all([
@@ -417,7 +418,7 @@ export async function fetchHeroRankings(
     const ttl = 1 * 60 * 60 * 1000; // 1 hora
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchUrl = `/api/mlbb/hero-rank/?days=${days}&rank=${rank}&sort_field=${sortField}&sort_order=desc&size=200`;
+        const fetchUrl = `/api/mlbb/heroes/rank?days=${days}&rank=${rank}&sort_field=${sortField}&sort_order=desc&size=200`;
 
         try {
             const response = await fetch(fetchUrl);
@@ -448,8 +449,8 @@ export async function fetchHeroDetailStats(
     const ttl = 6 * 60 * 60 * 1000; // 6 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchDetailStatsUrl = `/api/mlbb/hero-detail-stats/${heroApiId}/`;
-        const fetchCompatibilityUrl = `/api/mlbb/hero-compatibility/${heroApiId}/`;
+        const fetchDetailStatsUrl = `/api/mlbb/heroes/${heroApiId}/stats`;
+        const fetchCompatibilityUrl = `/api/mlbb/heroes/${heroApiId}/compatibility`;
 
         try {
             const [detailStatsResponse, compatibilityResponse] = await Promise.all([
@@ -537,7 +538,7 @@ export async function fetchHeroRelations(
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchRelationUrl = `/api/mlbb/hero-relation/${heroApiId}/`;
+        const fetchRelationUrl = `/api/mlbb/heroes/${heroApiId}/relations`;
 
         try {
             // Fetch both in parallel
@@ -619,7 +620,7 @@ export async function fetchHeroRate(
     const ttl = 6 * 60 * 60 * 1000; // 6 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const fetchUrl = `/api/mlbb/hero-rate/${heroApiId}/?past-days=${pastDays}`;
+        const fetchUrl = `/api/mlbb/heroes/${heroApiId}/trends?past-days=${pastDays}`;
 
         try {
             const response = await fetch(fetchUrl);
