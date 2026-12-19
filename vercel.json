@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/mlbb/:path*",
+      "destination": "https://mlbb-stats.ridwaanhall.com/api/:path*"
+    }
+  ]
+}
