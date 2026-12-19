@@ -159,9 +159,7 @@ export async function fetchHeroes(): Promise<Record<string, Hero>> {
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const apiUrl = 'https://mlbb-stats.ridwaanhall.com/api/hero-list/';
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchUrl = proxyUrl + encodeURIComponent(apiUrl);
+        const fetchUrl = '/api/mlbb/hero-list/';
         
         try {
             const response = await fetch(fetchUrl);
@@ -214,9 +212,7 @@ export async function fetchHeroPositionsData(): Promise<Record<number, { roles: 
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const apiUrl = 'https://mlbb-stats.ridwaanhall.com/api/hero-position/?size=200'; // Fetch all
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchUrl = proxyUrl + encodeURIComponent(apiUrl);
+        const fetchUrl = '/api/mlbb/hero-position/?size=200';
 
         try {
             const response = await fetch(fetchUrl);
@@ -268,9 +264,7 @@ export async function fetchHeroCounterStats(heroApiId: number): Promise<HeroCoun
     const ttl = 6 * 60 * 60 * 1000; // 6 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const apiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-counter/${heroApiId}/`;
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchUrl = proxyUrl + encodeURIComponent(apiUrl);
+        const fetchUrl = `/api/mlbb/hero-counter/${heroApiId}/`;
 
         try {
             const response = await fetch(fetchUrl);
@@ -305,9 +299,7 @@ export async function fetchSkillCombos(heroApiId: number): Promise<SkillCombo[]>
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const apiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-skill-combo/${heroApiId}/`;
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchUrl = proxyUrl + encodeURIComponent(apiUrl);
+        const fetchUrl = `/api/mlbb/hero-skill-combo/${heroApiId}/`;
 
         try {
             const response = await fetch(fetchUrl);
@@ -348,9 +340,7 @@ export async function fetchHeroDetails(heroApiId: number): Promise<HeroDetails> 
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const detailApiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-detail/${heroApiId}/`;
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchDetailUrl = proxyUrl + encodeURIComponent(detailApiUrl);
+        const fetchDetailUrl = `/api/mlbb/hero-detail/${heroApiId}/`;
 
         try {
             const [detailsResponse, combos] = await Promise.all([
@@ -427,9 +417,7 @@ export async function fetchHeroRankings(
     const ttl = 1 * 60 * 60 * 1000; // 1 hora
 
     return fetchWithCache(cacheKey, async () => {
-        const apiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-rank/?days=${days}&rank=${rank}&sort_field=${sortField}&sort_order=desc&size=200`;
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchUrl = proxyUrl + encodeURIComponent(apiUrl);
+        const fetchUrl = `/api/mlbb/hero-rank/?days=${days}&rank=${rank}&sort_field=${sortField}&sort_order=desc&size=200`;
 
         try {
             const response = await fetch(fetchUrl);
@@ -460,12 +448,8 @@ export async function fetchHeroDetailStats(
     const ttl = 6 * 60 * 60 * 1000; // 6 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const proxyUrl = 'https://corsproxy.io/?';
-        const detailStatsApiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-detail-stats/${heroApiId}/`;
-        const compatibilityApiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-compatibility/${heroApiId}/`;
-
-        const fetchDetailStatsUrl = proxyUrl + encodeURIComponent(detailStatsApiUrl);
-        const fetchCompatibilityUrl = proxyUrl + encodeURIComponent(compatibilityApiUrl);
+        const fetchDetailStatsUrl = `/api/mlbb/hero-detail-stats/${heroApiId}/`;
+        const fetchCompatibilityUrl = `/api/mlbb/hero-compatibility/${heroApiId}/`;
 
         try {
             const [detailStatsResponse, compatibilityResponse] = await Promise.all([
@@ -553,9 +537,7 @@ export async function fetchHeroRelations(
     const ttl = 24 * 60 * 60 * 1000; // 24 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const relationApiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-relation/${heroApiId}/`;
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchRelationUrl = proxyUrl + encodeURIComponent(relationApiUrl);
+        const fetchRelationUrl = `/api/mlbb/hero-relation/${heroApiId}/`;
 
         try {
             // Fetch both in parallel
@@ -637,9 +619,7 @@ export async function fetchHeroRate(
     const ttl = 6 * 60 * 60 * 1000; // 6 horas
 
     return fetchWithCache(cacheKey, async () => {
-        const apiUrl = `https://mlbb-stats.ridwaanhall.com/api/hero-rate/${heroApiId}/?past-days=${pastDays}`;
-        const proxyUrl = 'https://corsproxy.io/?';
-        const fetchUrl = proxyUrl + encodeURIComponent(apiUrl);
+        const fetchUrl = `/api/mlbb/hero-rate/${heroApiId}/?past-days=${pastDays}`;
 
         try {
             const response = await fetch(fetchUrl);
