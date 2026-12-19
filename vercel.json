@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/mlbb/:path*",
-      "destination": "https://mlbb-stats.ridwaanhall.com/api/:path*"
+      "destination": "https://arena.fastapicloud.dev/api/:path*"
     }
   ]
 }
